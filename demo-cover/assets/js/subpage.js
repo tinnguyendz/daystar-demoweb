@@ -13,10 +13,10 @@
       '<article class="job" data-id="' + escapeHtml(o.id) + '">' +
         '<span class="job__tag">' + escapeHtml(o.tag) + '</span>' +
         '<h3>' + escapeHtml(o.title) + '</h3>' +
-        '<p class="job__meta">' + escapeHtml(o.industry) + ' · ' + escapeHtml(o.japanese) + '</p>' +
+        '<p class="job__meta">' + escapeHtml(o.industry) + (o.japanese ? ' · ' + escapeHtml(o.japanese) : '') + '</p>' +
         '<ul>' +
           '<li><svg class="ic"><use href="#i-pin"/></svg>' + escapeHtml(o.prefecture) + '</li>' +
-          '<li><svg class="ic"><use href="#i-users"/></svg>' + escapeHtml(o.qty) + '</li>' +
+          (o.qty ? '<li><svg class="ic"><use href="#i-users"/></svg>' + escapeHtml(o.qty) + '</li>' : '') +
         '</ul>' +
         '<p class="job__pay"><b>' + escapeHtml(o.salary) + '</b></p>' +
         '<a href="chi-tiet-don-hang.html?id=' + encodeURIComponent(o.id) + '" class="job__go" aria-label="Xem chi tiết đơn ' + escapeHtml(o.title) + '"><svg class="ic"><use href="#i-arrow"/></svg></a>' +
@@ -136,10 +136,12 @@
     setText('d-tag', order.tag);
     setText('d-prog-badge', order.programLabel);
     setText('d-title', order.title);
-    setText('d-sub', order.prefecture + ' (' + order.region + ') · ' + order.industry + ' · Tuyển ' + order.qty);
+    setText('d-sub', order.subtitle || (order.prefecture + ' (' + order.region + ') · ' + order.industry + ' · Tuyển ' + order.qty));
 
     const imgEl = document.getElementById('d-img');
     if (imgEl) {
+      var base = order.image.split('/').pop().replace('.webp', '');
+      if (imgEl.srcset && imgEl.srcset.indexOf(base) === -1) { imgEl.removeAttribute('srcset'); imgEl.removeAttribute('sizes'); }
       imgEl.src = order.image;
       imgEl.alt = order.title;
     }
@@ -159,6 +161,23 @@
     renderList('d-reqs', order.requirements);
     renderList('d-benefits', order.benefits);
 
+    if (order.salaryLabel) {
+      const payLabel = document.querySelector('.summary-card__pay small');
+      if (payLabel) payLabel.textContent = order.salaryLabel;
+    }
+    if (order.hideSchedule) {
+      const sched = document.getElementById('d-interview');
+      const block = sched && sched.closest('.detail-block');
+      if (block) block.hidden = true;
+    }
+    if (order.specs) {
+      const specList = document.querySelector('.summary-card .spec-list');
+      if (specList) {
+        specList.innerHTML = order.specs.map(function (r) {
+          return '<li><span>' + escapeHtml(r[0]) + '</span><b>' + escapeHtml(r[1]) + '</b></li>';
+        }).join('');
+      }
+    }
     setText('s-salary', order.salary);
     setText('s-salary-note', order.salaryNote);
     setText('s-pref', order.prefecture);

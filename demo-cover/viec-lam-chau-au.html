@@ -20,7 +20,7 @@
 <link rel="preload" href="../demo/assets/fonts/svn-gilroy-heavy.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../demo/assets/fonts/jakarta/plus-jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../demo/assets/fonts/jakarta/plus-jakarta-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/bundle-6ce6904e.css">
+<link rel="stylesheet" href="assets/css/bundle-d113ff37.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -130,7 +130,7 @@
   </div>
 </section>
 
-<nav class="subnav" aria-label="Mục trong trang"><div class="container subnav__inner"><a class="subnav__link" href="#thi-truong">Thị trường tuyển dụng</a><a class="subnav__link" href="#quyen-loi">Lương &amp; Chỗ ở</a><a class="subnav__link" href="#nganh-nghe">Ngành nghề</a><a class="subnav__link" href="#lien-he">Đăng ký tư vấn</a></div></nav>
+<nav class="subnav" aria-label="Mục trong trang"><div class="container subnav__inner"><a class="subnav__link" href="#thi-truong">Thị trường tuyển dụng</a><a class="subnav__link" href="#quyen-loi">Lương &amp; Chỗ ở</a><a class="subnav__link" href="#nganh-nghe">Ngành nghề</a><a class="subnav__link" href="#don-hang">Đơn hàng</a><a class="subnav__link" href="#quy-trinh">Quy trình 5 bước</a><a class="subnav__link" href="#lien-he">Đăng ký tư vấn</a></div></nav>
 
 <section class="section" id="thi-truong" aria-labelledby="markets-title">
   <div class="container">
@@ -177,6 +177,51 @@
       <li class="reveal"><span>08</span><h3>Trợ lý buồng phòng</h3></li>
       <li class="reveal"><span>09</span><h3>Hỗ trợ cá nhân, chăm sóc tại nhà</h3></li>
     </ul>
+  </div>
+</section>
+
+<section class="section section--soft" id="don-hang" aria-labelledby="orders-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="orders-title" class="h2 reveal">Đơn hàng <mark>đang tuyển</mark></h2>
+    </div>
+    <div class="filter-bar filter-bar--3 reveal" role="search" aria-label="Lọc đơn hàng Việc làm châu Âu">
+      <div class="f-ctrl">
+        <label for="f-search">Tìm nhanh</label>
+        <input id="f-search" type="search" placeholder="Vị trí, quốc gia, thành phố, mã đơn...">
+      </div>
+      <div class="f-ctrl">
+        <label for="f-industry">Ngành nghề</label>
+        <select id="f-industry"><option value="">Tất cả ngành nghề</option></select>
+      </div>
+      <div class="f-ctrl">
+        <label for="f-region">Quốc gia</label>
+        <select id="f-region"><option value="">Tất cả quốc gia</option></select>
+      </div>
+      <button type="button" class="filter-reset" id="f-reset">Xóa lọc</button>
+    </div>
+    <div class="filter-meta">
+      <span id="orders-count">Đang tải đơn hàng...</span>
+      <span>Bấm vào thẻ để xem chi tiết đơn</span>
+    </div>
+    <div class="jobs-grid" id="orders-list" data-program="chauau"></div>
+  </div>
+</section>
+
+<section class="process section section--dark" id="quy-trinh" aria-labelledby="process-title">
+  <div class="process__stripe" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div><h2 id="process-title" class="h2 reveal">5 bước <mark>sang châu Âu</mark> cùng Daystar</h2></div>
+      <p class="section-head__note reveal">Minh bạch từng bước, có cán bộ phụ trách theo sát từ ngày đăng ký đến khi bạn ổn định công việc tại châu Âu.</p>
+    </div>
+    <ol class="steps reveal">
+      <li class="step"><span class="step__dot" aria-hidden="true"></span><span class="step__no">01</span><h3>Tư vấn và đăng ký</h3><p>Tư vấn và đồng ý tham gia chương trình Việc làm châu Âu.</p></li>
+      <li class="step"><span class="step__dot" aria-hidden="true"></span><span class="step__no">02</span><h3>Nhập học và làm hồ sơ ban đầu</h3><p>Học ngoại ngữ tại trường đào tạo và chuẩn bị hồ sơ theo hướng dẫn.</p></li>
+      <li class="step"><span class="step__dot" aria-hidden="true"></span><span class="step__no">03</span><h3>Đăng ký phỏng vấn</h3><p>Đăng ký đơn hàng phù hợp với mục tiêu và thu nhập. Tham gia phỏng vấn trực tiếp với nhà tuyển dụng châu Âu.</p></li>
+      <li class="step"><span class="step__dot" aria-hidden="true"></span><span class="step__no">04</span><h3>Sau khi đậu phỏng vấn</h3><p>Tiếp tục học ngoại ngữ và hoàn thiện hồ sơ để nhận VISA và giấy phép lao động.</p></li>
+      <li class="step"><span class="step__dot" aria-hidden="true"></span><span class="step__no">05</span><h3>Xuất cảnh</h3><p>Tiễn bay, đồng hành và hỗ trợ suốt thời gian bạn làm việc tại châu Âu.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -242,5 +287,12 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="../demo/assets/js/main.js?v=9" defer></script>
+<script src="assets/js/orders-data.js?v=1" defer></script>
+<script src="assets/js/orders-europe.js?v=1" defer></script>
+<script src="assets/js/subpage.js?v=3" defer></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/motion.js?v=3" defer></script>
 </body>
 </html>
