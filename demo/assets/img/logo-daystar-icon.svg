@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -60 800 800" role="img" aria-labelledby="dsTitle">
+  <title id="dsTitle">Daystar Group</title>
+  <defs>
+    <linearGradient id="dsSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9D9D9"/><stop offset=".55" stop-color="#C8C8C8"/><stop offset="1" stop-color="#B4B4B4"/>
+    </linearGradient>
+    <radialGradient id="dsGold" cx="400" cy="300" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDDA7A"/><stop offset=".45" stop-color="#FBC22C"/><stop offset="1" stop-color="#F2A913"/>
+    </radialGradient>
+    <mask id="dsGap" maskUnits="userSpaceOnUse" x="0" y="0" width="912" height="700">
+      <rect width="912" height="700" fill="#fff"/>
+      <path d="M595 235Q333 274 71 365L312 399L314 644Q401.5 434.5 595 235Z" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/>
+    </mask>
+    <mask id="dsRingCut" maskUnits="userSpaceOnUse" x="0" y="0" width="912" height="700">
+      <rect width="912" height="700" fill="#fff"/>
+      <path d="M440.1,339.5 457.2,-82.5 508.2,-78.6 558.5,-70.2 607.5,-57.3 654.7,-40.0 699.5,-18.6 741.5,6.8 780.1,35.8 815.1,68.1 845.9,103.4 872.3,141.3 894.0,181.3 910.6,223.1 922.2,266.2 928.4,310.0 929.3,354.2 929.3,354.2Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g id="ds-ring" mask="url(#dsRingCut)">
+    <path fill="url(#dsSilver)" fill-rule="evenodd" d="M831.7 339.5A391.6 337.8 0 1 1 48.5 339.5A391.6 337.8 0 1 1 831.7 339.5ZM834.7 321A367.6 317.5 0 1 0 99.5 321A367.6 317.5 0 1 0 834.7 321Z"/>
+  </g>
+  <g id="ds-star" mask="url(#dsGap)">
+    <path fill="url(#dsSilver)" d="M310 36L458 218L732 164L557 335L726 546L446 470L347 610L318 430L98 336L312 268Z"/>
+  </g>
+  <g id="ds-shard">
+    <path fill="url(#dsGold)" d="M595 235Q333 274 71 365L312 399L314 644Q401.5 434.5 595 235Z"/>
+    <path fill="#E2A01A" d="M71 365L312 377L312 399Z"/>
+    <path fill="none" stroke="#E6A417" stroke-width="7" d="M318 634Q404 436 590 242"/>
+  </g>
+</svg>
